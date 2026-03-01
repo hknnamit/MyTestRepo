@@ -26,7 +26,8 @@ class EmployeeOut(BaseModel):
     email: EmailStr
     age: Optional[int] = None
     position: Optional[str] = None
-    created_at: datetime
+    create_dt: datetime
+    modify_dt: datetime
 
     class Config:
         orm_mode = True
