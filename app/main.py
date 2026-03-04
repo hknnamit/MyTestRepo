@@ -1,6 +1,7 @@
 import os
 from fastapi import FastAPI
 from app.controllers.employee_controller import router as employee_router
+from app.controllers.department_controller import router as department_router
 from app.db import engine, Base
 from dotenv import load_dotenv
 
@@ -8,6 +9,7 @@ load_dotenv()
 
 app = FastAPI(title="Employee CRUD (async)")
 app.include_router(employee_router)
+app.include_router(department_router)
 
 
 @app.on_event("startup")
